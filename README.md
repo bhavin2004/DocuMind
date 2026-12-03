@@ -2,33 +2,13 @@
 
 > **RAG-powered document intelligence engine** — query multiple PDFs using hybrid semantic + keyword retrieval, with JWT auth, real-time streaming, semantic caching, automated RAG evaluation, and session history.
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?style=flat-square&logo=fastapi&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-latest-1C3C3C?style=flat-square)
-![OpenRouter](https://img.shields.io/badge/OpenRouter-LLM_Gateway-6C63FF?style=flat-square)
-![FAISS](https://img.shields.io/badge/FAISS-Vector_Store-FF6B6B?style=flat-square)
-![Redis](https://img.shields.io/badge/Redis-Caching-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
-![RAGAS](https://img.shields.io/badge/RAGAS-Evaluation-9B59B6?style=flat-square)
-
----
-
-## Live Demo
-
-- **Frontend:** [contextcore-frontend-production-5e9c.up.railway.app](https://contextcore-frontend-production-5e9c.up.railway.app/)
-- **Backend API:** [contextcore-production-673f.up.railway.app](https://contextcore-production-673f.up.railway.app/)
-- **API Docs:** https://contextcore-production-bb70.up.railway.app/docs
-
 ---
 
 ## Video Demo
 
 ### Watch it in action
 
-[![ContextCore Demo](screenshots/home_page.png)](contextcore.demo.mp4)
-
-> 📹 Click the thumbnail above to watch the demo video.
+Demo video: `contextcore.demo.mp4`
 
 ---
 
@@ -36,19 +16,19 @@
 
 | Home Page | Chat with Answers |
 |-----------|------------------|
-| ![Home](screenshots/home_page.png) | ![Chat](screenshots/chat_with_answers.png) |
+| Home | Chat |
 
 | Login Page | Document History |
 |------------|------------------|
-| ![Login](login.png) | ![Document History](screenshots/document_history.png) |
+| Login | Document History |
 
 | Multi-PDF Support | Redis Cache Hit |
 |------------------|-----------------|
-| ![Multi PDF](screenshots/multiple_pdf.png) | ![Cache](screenshots/redis_cache_hit_demo.png) |
+| Multi PDF | Cache |
 
 | Semantic Cache (Paraphrase Match) | RAGAS Evaluation Panel |
 |-----------------------------------|------------------------|
-| ![Semantic Cache](screenshots/semantic_cache.png) | ![RAGAS Evaluation](screenshots/ragas_evaluation.png) |
+| Semantic Cache | RAGAS Evaluation |
 
 > ⚡ Same question asked twice — latency dropped from **6605ms → 4ms** (1650x faster) on cache hit.
 > ⚡ Paraphrased question ("What is this document about?" vs "This document is about what") — still hits cache via **semantic similarity matching**, not just exact text match.
@@ -140,7 +120,7 @@ Pure vector search excels at semantic similarity but struggles with exact termin
 Upload and index multiple PDFs in one session. Queries retrieve context from across your entire document collection simultaneously, with per-chunk source metadata tracking.
 
 ### 🔌 OpenRouter LLM Gateway
-Uses [OpenRouter](https://openrouter.ai) as the LLM gateway — access GPT-4o, Claude, Mistral, and LLaMA through a single API. No vendor lock-in.
+Uses OpenRouter as the LLM gateway — access GPT-4o, Claude, Mistral, and LLaMA through a single API. No vendor lock-in.
 
 ### 🏗️ Decoupled Architecture
 Streamlit frontend communicates with FastAPI backend over HTTP. Heavy operations (embedding, retrieval, LLM calls, evaluation) run server-side and never block the UI.
@@ -210,12 +190,13 @@ ContextCore/
 ### Prerequisites
 - Python 3.10+
 - Redis server (optional — app works without it, falls back gracefully)
-- OpenRouter API key — [get one here](https://openrouter.ai)
+- OpenRouter API key
 
 ### Installation
 
+Clone the repository, then navigate to its `pdf_rag` directory:
+
 ```bash
-git clone https://github.com/Aditya-dev2005/contextcore.git
 cd contextcore/pdf_rag
 
 python -m venv venv
@@ -418,5 +399,5 @@ Question ──► Hybrid Retrieval (Top-K chunks) ──► LLM generates answe
 ---
 
 <div align="center">
-  Built by <a href="https://github.com/bhavin2004">Bhavin Karangia</a>
+  Built by Bhavin Karangia
 </div>
